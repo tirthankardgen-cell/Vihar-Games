@@ -1,6 +1,6 @@
 # Rangoli Loops
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `rangoli-loops` · **Category:** Puzzle · **Players:** One  
 **Page:** `/rangoli-loops` · **API base:** `/api/games/rangoli-loops`  
@@ -58,11 +58,11 @@ Record edit actions, optional active time, and hints. Each edge state change cou
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Store puzzle ID/version, edge-state arrays, undo/redo transactions, cumulative edits, active time, hints, and assistance. Validate array geometry and immutable clue data. Derive victory through graph traversal/counts, not saved completion flags or matching decorative artwork.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
-Original dotted-grid/chalk styles, cross and focus marks, three corner-pattern families, authored unique clue grids, completion border, and optional sounds. Rules engine and custom screens remain future work.
+Original dotted-grid/chalk styles, cross and focus marks, three corner-pattern families, authored unique clue grids, completion border, and optional sounds.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - Number counts, degree rules, single-loop connectivity, blanks, and boundary edges obey the published rules.
 - Separate loops, endpoints, intersections, and unmet clues cannot report completion.

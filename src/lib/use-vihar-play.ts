@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { EditionId } from "./catalog/editions";
 import { createViharEmbed } from "./vihar-sdk/vihar-embed.js";
 import { createViharId } from "./vihar-sdk/vihar-id.js";
 
 // These SDK modules mirror Vihar's public v1 modules. The engine remains the
 // only source of round state; menus and handovers never count as playing.
-export function useViharPlay(gameId: "chess" | "tic-tac-toe" | "carrom" | "paperwing" | "sudoku" | "dune-dash" | "monsoon-blocks" | "silk-trail" | "mosaic-shift" | "lantern-logic", inRound: boolean, playing: boolean) {
+export function useViharPlay(gameId: EditionId | "chess" | "tic-tac-toe" | "carrom" | "paperwing" | "sudoku" | "dune-dash" | "monsoon-blocks" | "silk-trail" | "mosaic-shift" | "lantern-logic", inRound: boolean, playing: boolean) {
   const [embedded, setEmbedded] = useState(false);
   const [visible, setVisible] = useState(true);
   const [manualPause, setManualPause] = useState(false);

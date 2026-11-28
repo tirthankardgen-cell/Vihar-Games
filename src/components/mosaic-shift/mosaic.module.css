@@ -55,3 +55,6 @@
   .setupCopy { gap:6px; }.setup h1 { font-size:23px; }.setup .presets { display:none; }.setup .compactSize { display:flex; }.setup label { font-size:11px; }.setup .actions > * { min-height:44px; }.dialog .actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }.dialog .actions > * { padding-inline:6px; font-size:12px; }.dialogHeading h2 { font-size:20px; }.menu { grid-template-columns:1fr 1fr; gap:6px; }.menu > * { padding:8px 6px; font-size:12px; }
   .rulesBook { padding:10px; }.bookLabel { display:none; }.ruleArticle { padding:4px 0; }.ruleArticle h2 { font-size:20px; }.ruleArticle > p:not(.eyebrow) { font-size:14px; }.dialog .rulesBook { height:calc(100dvh - 110px); padding:4px; }.dialog .ruleArticle h2 { font-size:19px; }.dialog .ruleArticle p { font-size:14px; }
 }
+
+/* The pause and result sheets own focus and their visible actions. */
+.game:has(.overlay) .toolbar { visibility:hidden; }

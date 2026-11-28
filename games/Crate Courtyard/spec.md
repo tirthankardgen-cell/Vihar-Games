@@ -1,6 +1,6 @@
 # Crate Courtyard
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `crate-courtyard` · **Category:** Puzzle · **Players:** One  
 **Page:** `/crate-courtyard` · **API base:** `/api/games/crate-courtyard`  
@@ -58,11 +58,11 @@ Undo/redo restore positions without reducing cumulative counters/time. Hint sugg
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Store level ID/version, keeper and distinct crate positions, undo/redo transactions, moves, pushes, hints, active time, and assistance. Validate floor occupancy, crate/target count, distinct positions, and `pushes ≤ moves`. Derive target coverage from positions rather than saved victory flags.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
-Original keeper symbol, crate stamps, floor/wall/target tiles, indigo margin cloth, delivery receipt, authored maps with solutions, and optional sounds. Gameplay and assets remain future work.
+Original keeper symbol, crate stamps, floor/wall/target tiles, indigo margin cloth, delivery receipt, authored maps with solutions, and optional sounds.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - Walking, single pushing, blocked chains, corner warnings, and exact all-target victory obey the published rules.
 - Each shipped level has a verified complete solution and visible targets.

@@ -355,3 +355,14 @@
 
 .srOnly { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .page[data-focus] .tools { margin-top:0; }
+
+@media (max-height: 370px) and (orientation: landscape) {
+  .hero { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 12px; }
+  .heroCopy .heroNote { display: none; }
+  .heroActions { flex-wrap: nowrap; gap: 4px; }
+  .heroCopy h1 > span br { display: none; }
+}
+@media (min-aspect-ratio:7/5) {
+  .page[data-focus] .controls { width:144px; }
+  .page[data-focus] .keypad { grid-template-columns:repeat(3,minmax(44px,1fr)); }
+}

@@ -1,5 +1,6 @@
 // Original synthesized music and effects. No downloads or game-clock work.
-export type AudioGame = "chess" | "carrom" | "tic-tac-toe" | "mosaic-shift";
+import type { EditionId } from "./catalog/editions.ts";
+export type AudioGame = EditionId | "chess" | "carrom" | "tic-tac-toe" | "mosaic-shift";
 export type AudioCue = "start" | "move" | "undo" | "check" | "capture" | "strike" | "pocket" | "complete" | "draw" | "collision" | "cushion" | "drop" | "combo" | "foul" | "queen" | "cover" | "return" | "loss";
 export type AudioPreferences = { sound: boolean; music: boolean };
 export const audioSettingsKey = (game: AudioGame) => `vihar-games:${game}:audio:v1`;
@@ -12,6 +13,20 @@ export function loadAudioPreferences(storage: Pick<Storage, "getItem">, game: Au
 
 // Neem Shade, Veranda Evening, and Notebook Waltz.
 const scores = {
+  "connect-four": { beat: 0.48, type: "triangle", melody: [65, 69, 72, 0, 74, 72, 69, 0, 65, 69, 72, 0, 74, 72, 69, 0], bass: [41, 46] },
+  "checkers": { beat: 0.57, type: "sine", melody: [60, 63, 67, 0, 67, 65, 63, 0, 60, 63, 67, 0, 67, 65, 63, 0], bass: [36, 41] },
+  "reversi": { beat: 0.66, type: "sine", melody: [62, 67, 69, 0, 71, 69, 67, 0, 62, 67, 69, 0, 71, 69, 67, 0], bass: [38, 43] },
+  "billiards": { beat: 0.75, type: "triangle", melody: [62, 58, 55, 0, 62, 65, 60, 0, 62, 58, 55, 0, 62, 65, 60, 0], bass: [31, 36] },
+  "ludo": { beat: 0.84, type: "triangle", melody: [66, 69, 62, 0, 69, 66, 64, 0, 66, 69, 62, 0, 69, 66, 64, 0], bass: [38, 43] },
+  "snakes-and-ladders": { beat: 0.48, type: "sine", melody: [70, 74, 77, 0, 72, 70, 67, 0, 70, 74, 77, 0, 72, 70, 67, 0], bass: [43, 48] },
+  "minesweeper": { beat: 0.57, type: "square", melody: [65, 67, 72, 0, 67, 65, 62, 0, 65, 67, 72, 0, 67, 65, 62, 0], bass: [36, 41] },
+  "memory-match": { beat: 0.66, type: "sine", melody: [68, 65, 70, 0, 75, 70, 68, 0, 68, 65, 70, 0, 75, 70, 68, 0], bass: [41, 46] },
+  "prism-paths": { beat: 0.75, type: "sine", melody: [76, 69, 78, 0, 73, 71, 69, 0, 76, 69, 78, 0, 73, 71, 69, 0], bass: [45, 50] },
+  "crate-courtyard": { beat: 0.84, type: "triangle", melody: [69, 72, 69, 0, 65, 62, 62, 0, 69, 72, 69, 0, 65, 62, 62, 0], bass: [38, 43] },
+  "tide-turn": { beat: 0.48, type: "sine", melody: [71, 76, 73, 0, 69, 66, 64, 0, 71, 76, 73, 0, 69, 66, 64, 0], bass: [40, 45] },
+  "pebble-solitaire": { beat: 0.57, type: "sine", melody: [57, 62, 64, 0, 62, 60, 64, 0, 57, 62, 64, 0, 62, 60, 64, 0], bass: [33, 38] },
+  "rangoli-loops": { beat: 0.66, type: "triangle", melody: [60, 69, 67, 0, 62, 60, 64, 0, 60, 69, 67, 0, 62, 60, 64, 0], bass: [36, 41] },
+  "orbit-breaker": { beat: 0.75, type: "sine", melody: [77, 74, 72, 0, 67, 67, 70, 0, 77, 74, 72, 0, 67, 67, 70, 0], bass: [43, 48] },
   chess: { beat: 1, type: "triangle", melody: [62, 65, 69, 0, 72, 69, 65, 0, 67, 70, 74, 0, 70, 67, 62, 0, 65, 69, 72, 0, 74, 72, 69, 0, 64, 67, 71, 0, 69, 65, 62, 0], bass: [38, 43, 41, 45] },
   carrom: { beat: .42, type: "triangle", melody: [60, 0, 62, 64, 67, 0, 64, 62, 60, 0, 64, 0, 62, 0, 0, 0, 67, 0, 69, 72, 69, 0, 67, 64, 62, 0, 64, 62, 60, 0, 0, 0], bass: [36, 43, 36, 43] },
   "tic-tac-toe": { beat: .65, type: "sine", melody: [72, 76, 79, 76, 74, 0, 69, 72, 76, 72, 71, 0, 77, 76, 72, 69, 72, 0, 74, 71, 67, 71, 72, 0], bass: [48, 45, 53, 43] },

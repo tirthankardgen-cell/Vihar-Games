@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" fill="none">
+<rect x="89" y="50" width="39" height="39" fill="#344a69" />
+<rect x="129" y="50" width="39" height="39" fill="#344a69" />
+<rect x="169" y="50" width="39" height="39" fill="#344a69" />
+<rect x="209" y="50" width="39" height="39" fill="#344a69" />
+<rect x="249" y="50" width="39" height="39" fill="#344a69" />
+<rect x="289" y="50" width="39" height="39" fill="#344a69" />
+<rect x="89" y="90" width="39" height="39" fill="#344a69" />
+<rect x="129" y="90" width="39" height="39" fill="#e4d6b9" />
+<rect x="169" y="90" width="39" height="39" fill="#e4d6b9" />
+<circle cx="188" cy="109" r="12" fill="none" stroke="#344a69" stroke-dasharray="3 3"/>
+<rect x="209" y="90" width="39" height="39" fill="#e4d6b9" />
+<rect x="249" y="90" width="39" height="39" fill="#e4d6b9" />
+<circle cx="268" cy="109" r="12" fill="none" stroke="#344a69" stroke-dasharray="3 3"/>
+<rect x="289" y="90" width="39" height="39" fill="#344a69" />
+<rect x="89" y="130" width="39" height="39" fill="#344a69" />
+<rect x="129" y="130" width="39" height="39" fill="#e4d6b9" />
+<rect x="169" y="130" width="39" height="39" fill="#e4d6b9" />
+<rect x="172" y="133" width="33" height="33" fill="#a86c4e" />
+<path d="M177 139h23m-23 20h23m-20 -6l17 -10" fill="none" stroke="#f0e7d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="209" y="130" width="39" height="39" fill="#e4d6b9" />
+<rect x="249" y="130" width="39" height="39" fill="#e4d6b9" />
+<rect x="252" y="133" width="33" height="33" fill="#a86c4e" />
+<path d="M257 139h23m-23 20h23m-20 -6l17 -10" fill="none" stroke="#f0e7d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="289" y="130" width="39" height="39" fill="#344a69" />
+<rect x="89" y="170" width="39" height="39" fill="#344a69" />
+<rect x="129" y="170" width="39" height="39" fill="#e4d6b9" />
+<rect x="169" y="170" width="39" height="39" fill="#e4d6b9" />
+<rect x="209" y="170" width="39" height="39" fill="#e4d6b9" />
+<circle cx="229" cy="190" r="11" fill="#748664" />
+<path d="M225 187l4 -5 4 5" fill="none" stroke="#f0e7d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="249" y="170" width="39" height="39" fill="#e4d6b9" />
+<rect x="289" y="170" width="39" height="39" fill="#344a69" />
+<rect x="89" y="210" width="39" height="39" fill="#344a69" />
+<rect x="129" y="210" width="39" height="39" fill="#344a69" />
+<rect x="169" y="210" width="39" height="39" fill="#344a69" />
+<rect x="209" y="210" width="39" height="39" fill="#344a69" />
+<rect x="249" y="210" width="39" height="39" fill="#344a69" />
+<rect x="289" y="210" width="39" height="39" fill="#344a69" />
+</svg>

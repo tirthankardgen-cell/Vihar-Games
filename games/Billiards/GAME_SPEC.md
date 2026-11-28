@@ -6,7 +6,7 @@
 
 # Billiards — 8-ball pool game specification
 
-**Status:** Documentation for a planned Vihar Games module; implementation has not started.  
+**Status:** Playable locally.
 **Platform:** Browser on mobile, tablet, and desktop.  
 **Access:** No account, visible sign-in, or download.  
 **Players:** One human against the computer, two humans, or one-person practice.  

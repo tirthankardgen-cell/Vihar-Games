@@ -1,3 +1,4 @@
+import { editions, isEdition, localModes } from "./editions";
 import { RULES_VERSION, ticTacToeModes } from "@/games/tic-tac-toe/rules";
 import { CHESS_RULES_VERSION, chessModes, computerPersona } from "@/games/chess/rules";
 import { CARROM_RULES_VERSION, carromModes } from "@/games/carrom/rules";
@@ -57,10 +58,10 @@ const fourPlayerLimits = {
   online: fourPlayers,
 };
 const soloLimits = { solo: 1 as const, passAndPlay: null, online: null };
-const plannedSolo = {
+const soloGame = {
   plannedModes: ["solo"] as const,
   playerLimits: soloLimits,
-  availability: "planned" as const,
+  availability: "playable" as const,
   presentation: "2d" as const,
 };
 const computerModes = ["computer", "pass-and-play", "online"] as const;
@@ -103,7 +104,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2 players",
     plannedModes: ["computer", "practice", "pass-and-play", "online"],
     playerLimits: twoPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -128,7 +129,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2–4 players",
     plannedModes: computerModes,
     playerLimits: fourPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -140,7 +141,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2–4 players",
     plannedModes: computerModes,
     playerLimits: fourPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -152,7 +153,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2 players",
     plannedModes: computerModes,
     playerLimits: twoPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -164,7 +165,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2 players",
     plannedModes: computerModes,
     playerLimits: twoPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -176,7 +177,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2 players",
     plannedModes: computerModes,
     playerLimits: twoPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -200,7 +201,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo puzzle",
     plannedModes: ["solo"],
     playerLimits: soloLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
@@ -212,11 +213,11 @@ export const games: readonly Game[] = [
     playersLabel: "Solo or 2–4 players",
     plannedModes: ["solo", "pass-and-play", "online"],
     playerLimits: fourPlayerLimits,
-    availability: "planned",
+    availability: "playable",
     presentation: "2d",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "silk-trail",
     name: "Silk Trail",
     category: "Arcade",
@@ -226,7 +227,7 @@ export const games: readonly Game[] = [
     availability: "playable",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "monsoon-blocks",
     name: "Monsoon Blocks",
     category: "Arcade",
@@ -236,7 +237,7 @@ export const games: readonly Game[] = [
     availability: "playable",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "dune-dash",
     name: "Dune Dash",
     category: "Arcade",
@@ -246,7 +247,7 @@ export const games: readonly Game[] = [
     availability: "playable",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "paperwing",
     name: "Paperwing",
     category: "Arcade",
@@ -256,7 +257,7 @@ export const games: readonly Game[] = [
     availability: "playable",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "lantern-logic",
     name: "Lantern Logic",
     category: "Puzzle",
@@ -267,7 +268,7 @@ export const games: readonly Game[] = [
     plannedModes: [],
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "mosaic-shift",
     name: "Mosaic Shift",
     category: "Puzzle",
@@ -277,7 +278,7 @@ export const games: readonly Game[] = [
     availability: "playable",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "prism-paths",
     name: "Prism Paths",
     category: "Puzzle",
@@ -286,7 +287,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo light-routing puzzle",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "crate-courtyard",
     name: "Crate Courtyard",
     category: "Puzzle",
@@ -295,7 +296,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo crate-pushing puzzle",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "tide-turn",
     name: "Tide Turn",
     category: "Puzzle",
@@ -304,7 +305,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo water-measuring puzzle",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "pebble-solitaire",
     name: "Pebble Solitaire",
     category: "Puzzle",
@@ -313,7 +314,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo peg solitaire",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "rangoli-loops",
     name: "Rangoli Loops",
     category: "Puzzle",
@@ -322,7 +323,7 @@ export const games: readonly Game[] = [
     playersLabel: "Solo loop-drawing puzzle",
   },
   {
-    ...plannedSolo,
+    ...soloGame,
     id: "orbit-breaker",
     name: "Orbit Breaker",
     category: "Arcade",
@@ -349,9 +350,10 @@ export function getGameInfo(game: Game) {
     availability: game.availability,
     presentation: game.presentation,
     plannedModes: game.plannedModes,
-    availableModes: game.id === "lantern-logic" ? lanternModes : game.id === "mosaic-shift" ? mosaicModes : game.id === "silk-trail" ? silkModes : game.id === "chess" ? chessModes : game.id === "tic-tac-toe" ? ticTacToeModes : game.id === "carrom" ? carromModes : game.id === "paperwing" ? paperwingModes : game.id === "sudoku" ? sudokuModes : game.id === "dune-dash" ? duneDashModes : game.id === "monsoon-blocks" ? monsoonModes : [],
+    availableModes: isEdition(game.id) ? localModes(game.id) : game.id === "lantern-logic" ? lanternModes : game.id === "mosaic-shift" ? mosaicModes : game.id === "silk-trail" ? silkModes : game.id === "chess" ? chessModes : game.id === "tic-tac-toe" ? ticTacToeModes : game.id === "carrom" ? carromModes : game.id === "paperwing" ? paperwingModes : game.id === "sudoku" ? sudokuModes : game.id === "dune-dash" ? duneDashModes : game.id === "monsoon-blocks" ? monsoonModes : [],
     playerLimits: game.playerLimits,
-    rulesVersion: game.id === "lantern-logic" ? LANTERN_RULES_VERSION : game.id === "mosaic-shift" ? MOSAIC_RULES_VERSION : game.id === "silk-trail" ? SILK_RULES_VERSION : game.id === "chess" ? CHESS_RULES_VERSION : game.id === "tic-tac-toe" ? RULES_VERSION : game.id === "carrom" ? CARROM_RULES_VERSION : game.id === "paperwing" ? PAPERWING_RULES_VERSION : game.id === "sudoku" ? SUDOKU_RULES_VERSION : game.id === "dune-dash" ? DUNE_DASH_RULES_VERSION : game.id === "monsoon-blocks" ? MONSOON_RULES_VERSION : null,
+    rulesVersion: isEdition(game.id) ? "1.0.0" : game.id === "lantern-logic" ? LANTERN_RULES_VERSION : game.id === "mosaic-shift" ? MOSAIC_RULES_VERSION : game.id === "silk-trail" ? SILK_RULES_VERSION : game.id === "chess" ? CHESS_RULES_VERSION : game.id === "tic-tac-toe" ? RULES_VERSION : game.id === "carrom" ? CARROM_RULES_VERSION : game.id === "paperwing" ? PAPERWING_RULES_VERSION : game.id === "sudoku" ? SUDOKU_RULES_VERSION : game.id === "dune-dash" ? DUNE_DASH_RULES_VERSION : game.id === "monsoon-blocks" ? MONSOON_RULES_VERSION : null,
+    ...(isEdition(game.id) ? { presets: editions[game.id].presets, plannedModes: game.playerLimits.online ? ["online"] : [] } : {}),
     ...(game.id === "mosaic-shift" ? { soloPresets: ["miniature", "studio", "wall-panel"], boardSizes: [3, 4, 5] } : {}),
     ...(game.id === "lantern-logic" ? { soloPresets: ["small", "workshop", "festival"], boardSizes: [5, 10, 15] } : {}),
     ...(game.id === "silk-trail" ? { soloPresets: ["calm", "flow", "swift"] } : {}),

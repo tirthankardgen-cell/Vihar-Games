@@ -1,6 +1,6 @@
 # Prism Paths
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `prism-paths` · **Category:** Puzzle · **Players:** One  
 **Page:** `/prism-paths` · **API base:** `/api/games/prism-paths`  
@@ -57,11 +57,11 @@ Each accepted mirror toggle adds one cumulative turn. Fixed-cell selection score
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Store level ID/version, binary mirror orientations, turn count, undo/redo, active time, hints, and assistance. Derive beams/receiver states from validated orientations; never trust saved illumination flags as a victory state. Bound beam tracing by the finite directional state space.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
-Original mirror/emitter/receiver symbols, hatched walls, drafting frame, labelled beam styles, authored unique layouts, completion print, and optional sounds. Engine and custom screens remain planned.
+Original mirror/emitter/receiver symbols, hatched walls, drafting frame, labelled beam styles, authored unique layouts, completion print, and optional sounds.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - All eight mirror reflection mappings, independent beam crossings, receiver labels, and termination conditions work exactly as specified.
 - Closed loops terminate tracing; saves cannot fabricate receiver completion.

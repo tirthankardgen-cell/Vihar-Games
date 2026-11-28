@@ -219,3 +219,11 @@
  .focusPage .nav :is(button,a) { pointer-events:auto; }
 }
 @media (max-width:400px) { .focusPage .playerSide { font-size:0; }.focusPage .playerSide i { width:8px; height:8px; }.focusPage .humanPlayer { gap:5px; }.focusPage .compactMentor { gap:5px; } }
+
+@media (max-width: 650px) and (max-height: 370px) and (orientation: landscape) {
+  .heroCopy { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 2px 10px; }
+  .hero h1 { font-size: clamp(66px,16vw,95px); }
+  .hero .primary { min-width: 0; width: 100%; }
+  .heroDetails, .rulesIntro > .eyebrow { display: none; }
+  .rulesIntro h1 { margin: 2px 0; }
+}

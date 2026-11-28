@@ -1,6 +1,6 @@
 # Pebble Solitaire
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `pebble-solitaire` · **Category:** Puzzle · **Players:** One  
 **Page:** `/pebble-solitaire` · **API base:** `/api/games/pebble-solitaire`  
@@ -59,11 +59,11 @@ Undo/redo restore full jump transactions while retaining cumulative counters/tim
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Store layout ID/version, valid-hole occupancy, jump undo/redo transactions, cumulative jumps, active time, hints, and assistance. Validate geometry and occupied-count transitions. Derive no-move/victory status from occupancy, never a saved result label.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
 Original pebble and empty-hole symbols, cross/ripple/reed frame, study cards, authored central-finish solutions, completion mark, and optional sounds. No engine or playable interface is included now.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - Valid-hole geometry, midpoint removal, orthogonal jumps, and centre-only victory are exact.
 - No-jump positions and a single off-centre stone remain unsolved and recoverable.

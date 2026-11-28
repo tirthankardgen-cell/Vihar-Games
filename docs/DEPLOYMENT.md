@@ -102,11 +102,11 @@ Per-room turn deadlines and Memory Match's mismatch deadlines are evaluated on r
 
 Set the site canonical to `https://games.vihar.online` and each game canonical to its path, including `https://games.vihar.online/chess` and `https://games.vihar.online/carrom`. Rules pages have separate canonical URLs ending in `/how-to-play`.
 
-The current sitemap contains the homepage, twenty-four game overviews, and Chess, Tic Tac Toe, Carrom, Sudoku, Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic published rules pages. Other rules placeholders are `noindex` and join the sitemap when real rules are published. The completed production sitemap will contain the homepage, twenty-four overviews, and twenty-four rules pages. Exclude play and room URLs, API endpoints, private state, and participant names. Mark play pages `noindex`; send `X-Robots-Tag: noindex` on API responses. Keep metadata and links on the shared production domain.
+The sitemap contains the homepage, all 24 overviews and all 24 how-to-play pages. Play and API paths are excluded.
 
 ## 8. Release verification
 
-For the scaffold, verify lint, type checking, production build, all twenty-four overview/play/rules-placeholder paths, catalog and info JSON, launch redirects, unknown-game 404s, API `noindex` headers, canonical URLs, and the initial sitemap. Check the catalog on desktop and phone widths. The gameplay and backend checks below apply as their implementations arrive.
+Verify lint, types, tests and the production build, then check the catalog, game pages, launch redirects, info and versioned rules for every entry.
 
 1. Run the shared lint, type-check, meaningful game-engine tests, and production build.
 2. Verify the homepage lists all twenty-four games and excludes the three earlier projects.

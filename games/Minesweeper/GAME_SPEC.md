@@ -6,7 +6,7 @@
 
 # Minesweeper — Game specification
 
-**Status:** Documentation for a planned Vihar Games module; implementation has not started.  
+**Status:** Playable locally.
 **Platform:** Browser on mobile, tablet, and desktop.  
 **Access:** No account, visible sign-in, or download.  
 **Players:** One.  

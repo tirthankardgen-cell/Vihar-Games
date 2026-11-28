@@ -314,7 +314,7 @@
   .rulesContent .screenTitle { font-size: 30px; }
 }
 
-@media (min-width: 601px) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 540px) {
   .content { padding-block: 4px; }
   .screenCopy { display: none; }
   .heroBody { gap: 30px; padding-block: 6px; }
@@ -353,3 +353,11 @@
   .rulesList { margin-top: 10px; }
 }
 .audioNav { display:flex; align-items:center; gap:8px; }
+
+@media (max-width:600px) and (orientation:landscape) {
+  .heroBody { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); }
+  .heroArt { width:min(100%,48dvh); }
+  .heroCopy,.heroSmall,.artCaption { display:none; }
+  .chooseContent .modeTitle { font-size:18px; }
+  .chooseContent .modeOption { min-height:68px; }
+}

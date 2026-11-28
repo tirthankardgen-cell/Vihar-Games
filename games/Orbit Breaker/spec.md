@@ -1,6 +1,6 @@
 # Orbit Breaker
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `orbit-breaker` · **Category:** Arcade · **Players:** One  
 **Page:** `/orbit-breaker` · **API base:** `/api/games/orbit-breaker`  
@@ -53,11 +53,11 @@ Target session: 2–8 minutes. One player, five authored stages, three shared li
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Save mode, stage, lives, score, authoritative tile durability, paddle position, ball position/velocity or attached state, active time, and simulation remainder. Validate layouts, hit counts, speed, bounds, and phase. Restore paused without manufacturing a life or a launch.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
-Original celestial tile glyphs, durability pips, instrument paddle, comet/trail, star-chart frame, five validated stage layouts, progress strip, and optional collision/stage sounds. Game engine and artwork remain planned.
+Original celestial tile glyphs, durability pips, instrument paddle, comet/trail, star-chart frame, five validated stage layouts, progress strip, and optional collision/stage sounds.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - Paddle angle, speed cap, swept wall/tile/paddle contact, corner resolution, and bottom loss follow these rules.
 - Hits score once, durability decrements once per contact, and stage/life transitions require deliberate launches.

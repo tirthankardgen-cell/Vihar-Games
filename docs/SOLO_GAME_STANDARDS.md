@@ -2,14 +2,14 @@
 
 **Updated:** 20 November 2026\
 **Scope:** The twelve solo additions in the [complete catalog](../GAME_CATALOG.md).  
-**Current delivery:** Paperwing (Standard/Practice), Dune Dash (Endless/Practice), Monsoon Blocks (Standard/Practice), Silk Trail (Calm/Flow/Swift), Mosaic Shift (Miniature/Studio/Wall panel), and Lantern Logic (Small glow/Workshop/Festival) are playable with local saves/records, original 2D artwork, optional sound/music, published rules, and Vihar embedding. The other six additions have `availability: "planned"`, `plannedModes: ["solo"]`, `availableModes: []`, and `rulesVersion: null`. All twelve remain `presentation: "2d"`.
+**Current delivery:** All twelve solo additions have local playable screens, rules, themed artwork and default-on audio.
 
 Each new game has a lowercase `spec.md` in its own `games/` folder. Its rules and visual direction are authoritative; this document supplies shared requirements for current and later implementations. Existing games retain their `GAME_SPEC.md` files.
 
 ## 1. Catalog and page contract
 
-- Register explicit IDs in `src/lib/catalog/registry.ts`; the homepage, overview, play/rules placeholders, launch redirect, info API, and overview sitemap entries use that allowlist.
-- Keep the six unimplemented entries labelled **Coming soon**. Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic have published play/rules screens and versioned rules APIs. For the other six additions, `/play` and `/how-to-play` remain placeholders; `/rules` returns `404 RULES_NOT_AVAILABLE` until actual rules are published. Written design rules in Git do not claim a shipped engine or published rules API.
+- Register explicit IDs in the shared allowlist for public pages and APIs.
+- Only advertise implemented modes. Solo-only games offer local play and publish versioned rules.
 - All twelve games are for one local player. Pass-and-play and online player limits are `null`. There are no rooms, bots, competitive leaderboards, accounts, or gameplay API requests in these designs.
 - Future overview, setup, rules, play, pause, and results screens carry each game's own palette, motif, wording, and illustrations. Shared navigation and status placement remain familiar.
 - Catalog IDs are stable. Use `/<id>`, `/<id>/play`, `/<id>/how-to-play`, and `/api/games/<id>` on `games.vihar.online`.
@@ -22,7 +22,7 @@ Each new game has a lowercase `spec.md` in its own `games/` folder. Its rules an
 - No 3D, semi-3D, perspective transforms, raised boards, beveled pieces, or spatial card flips. Paper grain, water, rain, and stars are flat decorative graphics outside essential play information.
 - Use the existing local Hind font for body text and Yatra One for display where appropriate. Any future font needs a bundled licence. Keep numbers, clues, scores, and labels selectable/readable as live text.
 - Decorative motion never changes collisions, moves, clues, randomness, timers, or scoring. Reduced motion removes decoration while retaining necessary gameplay feedback and equivalent rules.
-- Sound is optional. Shipped games default to sound and music enabled after interaction, following the requested release preference; saved mute choices persist. Give each game a distinct small sound palette, with visible equivalents for every meaningful cue. Artwork and sound for the unimplemented games remain later tasks; shipped solo games supply native SVG art and local synthesized audio.
+- Music and effects start enabled after interaction. Preserve deliberate saved mute choices independently of timers and simulation.
 
 ## 3. Input and accessibility
 
@@ -60,7 +60,7 @@ Each new game has a lowercase `spec.md` in its own `games/` folder. Its rules an
 
 ## 7. Scope and later acceptance
 
-The original catalog phase added names, descriptions, categories, placeholder routes, rules, and visual handoffs. Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic are now implemented locally; the other six additions remain in that planning phase. Shared dependencies and SDK conventions are retained.
+The twelve solo additions are playable alongside the original games. Each uses its approved palette, local rules and shared SDK conventions.
 
 When implementation is requested, verify each game's acceptance criteria as well as input equivalence, pause/resume, save validation, same-origin isolation, responsive legibility, and reduced motion. Gameplay checks in each `spec.md` are future requirements, not evidence that the game is currently playable.
 
@@ -70,12 +70,12 @@ Every screen must fit within one dynamic viewport (`100dvh`), including the over
 
 ## Monsoon Blocks local release
 
-Monsoon Blocks implements the Rain Window specification with local Standard/Practice, validated paused saves, separate preset records, printed SVG shape patterns, optional original effects/music, published rules, and the existing Vihar embed/activity conventions. Its overview, setup, Ready, countdown, play, pause, results, paged rules, and confirmation dialog fit the viewport. The remaining unimplemented solo additions retain their planned status.
+Monsoon Blocks implements the Rain Window specification with local Standard/Practice modes, paused saves, separate records, patterned game pieces, effects and music.
 
 ## Silk Trail local release
 
-Silk Trail implements the Silk Garden specification with local Calm/Flow/Swift, a deterministic 20 × 20 engine, validated paused saves, separate preset records, stitched SVG snake and garden artwork, original enabled-by-default effects/music, published rules, and Vihar embed/activity conventions. Its overview, setup, Ready, countdown, play, pause, results, paged rules, and restart confirmation fit the viewport. The remaining six solo additions retain their planned status.
+Silk Trail implements Calm, Flow and Swift modes with saved garden state, original audio, published rules and the shared SDK.
 
 ## Lantern Logic local release
 
-Lantern Logic now implements Lantern Workshop with all three presets, original flat SVG lanterns and stencil reveals, three authored uniquely solvable nonograms, reversible drag and keyboard marks, selected hints, clue-only completed-line checks, validated paused saves, and labelled assisted/unassisted records. Its original music and effects default to on after interaction. All screens use one dynamic viewport, with paged rules/records and pinned-clue zoom inside the board. The other unimplemented entries retain their planned status. See [verification](./LANTERN_LOGIC_VERIFICATION.md).
+Lantern Logic implements three Lantern Workshop stencils, reversible edits, selected hints, labelled records, and pinned-clue zoom. See its [release verification](./LANTERN_LOGIC_VERIFICATION.md).

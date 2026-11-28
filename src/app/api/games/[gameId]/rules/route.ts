@@ -1,3 +1,5 @@
+import editionRules from "@/games/local/rules.json";
+import { editions, isEdition, localModes } from "@/lib/catalog/editions";
 import { NextResponse } from "next/server";
 import { getGame } from "@/lib/catalog/registry";
 import { unknownGameResponse } from "@/lib/api";
@@ -17,6 +19,7 @@ export const runtime = "nodejs";
 export async function GET(_request: Request, { params }: { params: Promise<{ gameId: string }> }) {
   const game = getGame((await params).gameId);
   if (!game) return unknownGameResponse();
+  if (isEdition(game.id)) return NextResponse.json({ gameId: game.id, rulesVersion: "1.0.0", rules: [{ title: game.name, items: editionRules[game.id] }], availableModes: localModes(game.id), plannedModes: game.playerLimits.online ? ["online"] : [], presets: editions[game.id].presets });
   if (game.id === "lantern-logic") return NextResponse.json({ gameId: game.id, rulesVersion: LANTERN_RULES_VERSION, rules: lanternRules, availableModes: lanternModes, plannedModes: [], presets: ["small", "workshop", "festival"] });
   if (game.id === "mosaic-shift") return NextResponse.json({ gameId: game.id, rulesVersion: MOSAIC_RULES_VERSION, rules: mosaicRules, availableModes: mosaicModes, plannedModes: [], presets: ["miniature", "studio", "wall-panel"], boardSizes: [3, 4, 5] });
   if (game.id === "silk-trail") return NextResponse.json({ gameId: game.id, rulesVersion: SILK_RULES_VERSION, rules: silkRules, availableModes: silkModes, plannedModes: [], presets: ["calm", "flow", "swift"] });

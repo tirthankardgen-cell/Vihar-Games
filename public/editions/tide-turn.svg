@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" fill="none">
+<rect x="76" y="133" width="62" height="98" fill="#89afac" />
+<path d="M71 110h5v121h62V110h6" fill="none" stroke="#625236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 221h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 203h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 185h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 167h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 149h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M77 131h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="107" y="258" fill="#493d2f" text-anchor="middle" font-family="Georgia,serif" font-size="18">A</text>
+<rect x="172" y="102" width="62" height="129" fill="#89afac" />
+<path d="M167 76h5v155h62V76h6" fill="none" stroke="#625236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 221h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 203h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 185h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 167h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 149h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 131h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 113h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 95h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="203" y="258" fill="#493d2f" text-anchor="middle" font-family="Georgia,serif" font-size="18">B</text>
+<rect x="268" y="71" width="62" height="160" fill="#89afac" />
+<path d="M263 42h5v189h62V42h6" fill="none" stroke="#625236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 221h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 203h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 185h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 167h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 149h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 131h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 113h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 95h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 77h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 59h10" fill="none" stroke="#493d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="299" y="258" fill="#493d2f" text-anchor="middle" font-family="Georgia,serif" font-size="18">C</text>
+</svg>

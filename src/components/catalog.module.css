@@ -45,3 +45,8 @@
 @media (max-height:299px), (max-width:400px) and (max-height:430px) {
   .catalogPage { overflow:auto; display:flex; flex-direction:column; }.intro,.collectionHeading,.pagination { flex-shrink:0; }.cards { flex-shrink:0; grid-auto-rows:auto; }.card { min-height:160px; }
 }
+
+@media (max-height: 400px) {
+  :global(body):has(.catalogPage) > :global(.site-header), :global(body):has(.catalogPage) > :global(.site-footer) { padding-block: 0; min-height:0; }
+  .intro h1 { max-width:none; }
+}

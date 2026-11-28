@@ -2,7 +2,7 @@
 
 # Vihar Games — Page and API contract
 
-**Status:** Catalog, launch, info and Chess/Tic Tac Toe/Carrom/Sudoku/Paperwing/Dune Dash/Monsoon Blocks/Silk Trail/Mosaic Shift/Lantern Logic rules handlers are implemented. All ten playable games advertise Vihar embed protocol v1. Game-host Firebase authentication and online room endpoints remain deferred.
+**Status:** All 24 games publish launch, info and versioned rules endpoints. Local gameplay uses Vihar embed protocol v1. Private rooms remain deferred.
 
 **Application:** One Vihar Games website and one Vercel project.  
 **API origin:** `https://games.vihar.online`  
@@ -18,8 +18,8 @@
 - `GET /api/games/<game-id>/info` returns public metadata.
 - Unknown IDs on these endpoints return `404 UNKNOWN_GAME` with a request ID.
 - Chess and Tic Tac Toe report `availability: "playable"`, `availableModes: ["computer", "pass-and-play"]`, `rulesVersion: "1.0.0"`, and `embedVersion: 1`. Chess also declares its Acharya Dev computer persona. Carrom reports the same version/availability fields with `availableModes: ["computer", "practice", "pass-and-play"]`; Paperwing uses `["solo"]` and declares `soloPresets: ["standard", "practice"]`. Other entries report `planned`, empty available modes, and a null rules version. All `roomActions` remain empty.
-- Chess, Tic Tac Toe, Carrom, Sudoku, Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic `/rules` endpoints return their published rules. Sudoku also publishes its rules and Easy/Medium/Hard presets; Dune Dash declares solo Endless/Practice, rules `1.0.0`, and embed v1. Monsoon Blocks declares solo Standard/Practice, rules `1.0.0`, and embed v1. Other registered games return `404 RULES_NOT_AVAILABLE`; unknown games return `404 UNKNOWN_GAME`. Sudoku and Monsoon Blocks room requests return `422 MODE_NOT_SUPPORTED`; other room/action paths and internal cleanup remain unimplemented. Their contracts below apply to the later backend phase.
-- The six unimplemented solo entries declare `plannedModes: ["solo"]`, null pass-and-play/online limits, `availableModes: []`, and `rulesVersion: null`. Their Markdown design rules do not enable a published rules API or a playable mode.
+- Every catalog entry advertises `playable` and lists its available local modes in the info response.
+- The twelve original solo additions have null multiplayer limits. The rules API publishes the instructions used on their game pages.
 
 These routes run within the same Next.js application and require no Firebase configuration in this phase.
 

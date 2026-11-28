@@ -11,7 +11,11 @@ export function useGameAudio(game: AudioGame, playing: boolean, blocked = false)
   useEffect(() => {
     activity.current = { playing, blocked };
     if (blocked || document.visibilityState !== "visible" || !document.hasFocus()) audio.current?.stop();
-    else audio.current?.setPlaying(playing);
+    else {
+      audio.current?.setPlaying(playing);
+      // Start and Resume change screens after the gesture's capture phase.
+      if (playing && navigator.userActivation?.hasBeenActive) audio.current?.unlock();
+    }
   }, [playing, blocked]);
   useEffect(() => {
     let disposed = false;

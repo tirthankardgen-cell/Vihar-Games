@@ -6,11 +6,11 @@ Mosaic Shift is now playable at `/mosaic-shift`, with original Ceramic Studio ar
 
 **One project, twenty-four browser games, one Vercel deployment.** The homepage lists every included game. Selecting Chess opens `/chess`; selecting Carrom opens `/carrom`. The other games use their documented paths on the same domain.
 
-**Status:** Chess, Tic Tac Toe, and Carrom support computer play, pass-and-play, saved local games, and published rules. Carrom also offers practice, drag-to-strike controls, and a cushion/coin contact guide. Paperwing offers solo Standard/Practice flights, local saves and records, original airmail artwork, and published rules. Sudoku offers solo Easy/Medium/Hard puzzles with notes, help, local saves and labelled records. Dune Dash offers solo Endless/Practice running, original desert artwork, local saves/records, music and effects. Monsoon Blocks offers solo Standard/Practice, original Rain Window artwork, exact falling-block rules, local saves/records, and independent glass sounds and Cloudlight music. Chess keeps its Indian courtyard and Acharya Dev mentor; Tic Tac Toe keeps its ruled notebook. All ten integrate with Vihar's embedded player, Exit, pause and activity SDK. Private online rooms remain coming soon; the other 14 games retain their planned pages and visual specifications. Playable games appear first in the paged catalog.
+**Status:** All 24 games have a playable local mode, a themed overview, a play screen and published rules. The ten multiplayer designs offer shared-device play. Private rooms are marked **Coming soon** inside those games.
 
 **Presentation:** All twenty-four games are 2D only. Boards, pieces, cards, dice, and transitions use flat graphics; 3D, semi-3D, raised or tilted boards, and perspective effects are excluded.
 
-**Audio:** All ten playable games have original local music and sound effects, enabled by default after player interaction. Saved mute choices are preserved. The speaker/Audio controls let players change their preferences; Sudoku also offers volume and Mute all. Music stops on pause, focus loss, Exit or navigation. See [audio behavior and verification](./docs/AUDIO.md).
+**Audio:** All 24 games enable music and effects by default after interaction. Each game remembers its audio preferences locally. See [game audio](./docs/AUDIO.md).
 
 **Gameplay layout:** Chess, Sudoku, Monsoon Blocks, Silk Trail, and Dune Dash maximise the playable surface. Chess stays centred like Carrom, with secondary actions in compact menus. Animated text feedback belongs only to Carrom; Chess shows a text popup only for the final win, loss, or draw. Other games use simple play/resume/retry icons, without praise, milestone, or result text cards. Scores remain in their normal HUDs. Carrom computer pockets do not trigger praise, and its queen updates remain factual.
 
@@ -70,7 +70,7 @@ Sudoku is playable at `/sudoku`, with Easy/Medium/Hard setup, 18 uniquely solvab
 
 Chess, Carrom, Billiards, Tic-Tac-Toe, Ludo, Snakes and Ladders, Connect Four, Checkers, Reversi, Sudoku, Minesweeper, Memory Match, Silk Trail, Monsoon Blocks, Dune Dash, Paperwing, Lantern Logic, Mosaic Shift, Prism Paths, Crate Courtyard, Tide Turn, Pebble Solitaire, Rangoli Loops, and Orbit Breaker.
 
-The six unimplemented solo additions are **Coming soon** catalog entries with individual lowercase `spec.md` files. Their exact rules and original visual styles are documented. Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic are fully playable; the other six additions remain planned. The [solo design standards](./docs/SOLO_GAME_STANDARDS.md) cover their shared requirements.
+The twelve solo additions are playable locally. Each has an individual `spec.md` with its rules and original visual style. See the [solo design standards](./docs/SOLO_GAME_STANDARDS.md).
 
 The [game catalog](./GAME_CATALOG.md) maps every game to its page, API base, supported modes, and detailed specification.
 
@@ -82,11 +82,11 @@ The [game catalog](./GAME_CATALOG.md) maps every game to its page, API base, sup
 4. For online multiplayer, create or join that game's private room and share a code or invite URL. For example: `https://games.vihar.online/chess/play?room=ABC234`.
 5. Finish the match and choose a rematch, the game lobby, or the main catalog. Keep each game's local progress separate when switching games.
 
-No account registration, visible sign-in, or download is required. All ten multiplayer games support both pass-and-play and private rooms. Sudoku, Minesweeper, and all twelve additions are exclusively single-player. The ten multiplayer designs retain their existing seat counts.
+Local play requires no registration or download. Multiplayer games have pass-and-play and a private-room coming-soon notice.
 
 ## Page paths and API endpoints
 
-The homepage and all overview, play, and how-to-play paths resolve. Chess, Tic Tac Toe, Carrom, Sudoku, Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic have playable local modes and published rules; the other 14 games retain **Coming soon** pages. Catalog, launch, and `/info` APIs are implemented, along with all ten playable games' `/rules` JSON. Firebase authentication, room creation, online actions, and room cleanup remain later work.
+All 24 overview, play, how-to-play, launch, info and rules paths are available.
 
 | Purpose | Chess example | Carrom example |
 | --- | --- | --- |
@@ -166,11 +166,11 @@ Vihar Games/
     Orbit Breaker/spec.md
 ```
 
-Each `games/` folder contains its Markdown specification. Chess, Tic Tac Toe, Carrom, Sudoku, Paperwing, Dune Dash, Monsoon Blocks, Silk Trail, Mosaic Shift, and Lantern Logic engines, workers, local persistence, rules, and tests live in their matching `src/games/` directories. Their interfaces live in matching `src/components/` directories. Other engines will follow the same module boundary. Online room helpers remain deferred. The shared allowlisted registry is `src/lib/catalog/registry.ts`.
+Game specifications live in `games/`, local engines in `src/games/`, and screens in `src/components/`. The shared registry is `src/lib/catalog/registry.ts`.
 
 Tailwind CSS 4 uses `postcss.config.mjs` and the CSS theme in `src/app/globals.css`; a separate `tailwind.config.js` is not required. Hind, Yatra One, and Tic Tac Toe's handwritten Caveat font are bundled locally from [Google Fonts](https://github.com/google/fonts), with their SIL Open Font License files beside them. Builds and visitors do not need to fetch fonts from Google.
 
-The current sitemap includes the homepage, twenty-four overview pages, and all ten playable games' published rules pages. Play URLs are `noindex`. The other 14 rules placeholders remain `noindex` until their rules are published. API responses carry `X-Robots-Tag: noindex`.
+The sitemap includes the homepage, 24 game overviews and 24 rules pages. Play screens are noindex.
 
 ## Documents and authority
 
@@ -214,7 +214,7 @@ Chess, Carrom, and Ludo adapt the Indian courtyard artwork style inspected in Gu
 | Rangoli Loops | Chalk Threshold: dotted limestone grid and rangoli corners | [Rangoli Loops specification](./games/Rangoli%20Loops/spec.md) |
 | Orbit Breaker | Celestial Instrument: comet, chart tiles, gold paddle | [Orbit Breaker specification](./games/Orbit%20Breaker/spec.md) |
 
-All twenty-four games have an approved visual handoff in their own specifications. Each handoff covers palette, artwork, text, board/piece treatment, pages, interaction states, animation, responsive layout, accessibility, and planned asset requirements. Keep mode selection, player names, turn indicators, scores, and main actions consistently organised across the collection while using each game's theme throughout its screens. Chess's original flat SVG courtyard, pieces, and mentor portrait and Tic Tac Toe's notebook graphics are implemented, along with Carrom's courtyard and Canvas 2D board and Paperwing's airmail SVG interface and Sudoku's Puzzle Journal; the other 14 games remain planned. The earlier 3D/semi-3D request is superseded by the latest 2D-only direction.
+All twenty-four games have an approved visual handoff in their own specifications. Each handoff covers palette, artwork, text, board/piece treatment, pages, interaction states, animation, responsive layout, accessibility, and planned asset requirements. Keep mode selection, player names, turn indicators, scores, and main actions consistently organised across the collection while using each game's theme throughout its screens. Chess's original flat SVG courtyard, pieces, and mentor portrait and Tic Tac Toe's notebook graphics are implemented, along with Carrom's courtyard and Canvas 2D board and Paperwing's airmail SVG interface and Sudoku's Puzzle Journal. The remaining local games use their own approved styles throughout play. The earlier 3D/semi-3D request is superseded by the latest 2D-only direction.
 
 Chess solo mode offers **Easy, Medium, and Hard** against **Acharya Dev (आचार्य देव)**, Vihar's fictional Indian chess mentor. He has a dedicated flat 2D portrait and a consistent identity at all levels. The [Chess computer-opponent handoff](./games/Chess/GAME_SPEC.md#8-solo-computer-opponent--acharya-dev) defines his avatar, level behavior, and local play flow.
 

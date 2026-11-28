@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" fill="none">
+<path d="M70 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 34h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M114 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 70h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M158 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 106h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M202 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 142h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M246 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 178h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M290 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 214h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M334 34v220" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 250h264" fill="none" stroke="#283f47" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M70 214h88v-108h132V70" fill="none" stroke="#9d7333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M134 234l48 -42m-48 -64l48 -42m84 42l48 -42" fill="none" stroke="#283f47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="290" cy="70" r="12" fill="#efece4" stroke="#376073" stroke-width="3"/>
+<text x="290" y="75" fill="#283f47" text-anchor="middle" font-family="Georgia,serif" font-size="13">A</text>
+</svg>

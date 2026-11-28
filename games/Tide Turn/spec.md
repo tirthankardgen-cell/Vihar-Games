@@ -1,6 +1,6 @@
 # Tide Turn
 
-**Status:** Planned; catalog and specification only.  
+**Status:** Playable locally.
 **Updated:** 14 November 2026  
 **Game ID:** `tide-turn` · **Category:** Puzzle · **Players:** One  
 **Page:** `/tide-turn` · **API base:** `/api/games/tide-turn`  
@@ -58,11 +58,11 @@ Show current/target values and cumulative actions; active time is optional. A Hi
 
 Follow [solo game standards](../../docs/SOLO_GAME_STANDARDS.md). Store level ID/version, current vector, undo/redo action transactions, cumulative actions, hints, active time, and assistance. Validate integer volumes/capacities and derive completion from the actual vector. Persist no intermediate animation volume.
 
-## 7. Future asset handoff
+## 7. Asset handoff
 
-Two/three original vessel silhouettes, capacity ticks, source/drain symbols, study cards, exact reachable level vectors with solutions, water seal, and optional sounds. Engines, artwork, and fluid-like transitions remain future work.
+Two/three original vessel silhouettes, capacity ticks, source/drain symbols, study cards, exact reachable level vectors with solutions, water seal, and optional sounds.
 
-## 8. Acceptance when implemented
+## 8. Acceptance criteria
 
 - Fill/Empty/Pour handle boundary/no-op cases and transfer the exact maximum legal integer amount.
 - Pour conserves water; victory checks every target entry.
