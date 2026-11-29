@@ -77,7 +77,7 @@ export default function TicTacToePlay({ initialRoomCode }: { initialRoomCode?: s
     {screen === "choose" && <section className={`${styles.content} ${styles.chooseContent}`}>
       <Steps step={1} />
       <h1 className={styles.screenTitle}>Who&apos;s on the other side?</h1>
-      <p className={styles.screenCopy}>Pick your company. We&apos;ll bring the notebook.</p>
+      <p className={styles.screenCopy}>{vihar.playerLabel ?? "Pick your company. We’ll bring the notebook."}</p>
       <div className={styles.modeGrid}>
         <button type="button" className={styles.modeOption} onClick={() => choose("computer")}>
           <span className={styles.modeIcon}><DoodleMark mark="X" /></span><span className={styles.modeTitle}>Play Computer</span><span className={styles.modeDescription}>A quick game with a clever little rival.</span>

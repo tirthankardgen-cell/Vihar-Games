@@ -100,6 +100,9 @@ export function createViharId({ gameId, baseUrl = "https://vihar.online", onErro
       const code = match[1];
       const clean = location.hash.slice(0, match.index);
       history.replaceState(history.state, "", `${location.pathname}${location.search}${clean === "#" ? "" : clean}`);
+      // A fresh ticket supersedes the previous player, even if the exchange fails.
+      if (sessionId || starting) await stopSession();
+      remember(null);
       await exchange(code);
     }
     return !!credential;
@@ -168,6 +171,7 @@ export function createViharId({ gameId, baseUrl = "https://vihar.online", onErro
     loadProgress: () => request("save", { operation: "read" }),
     saveProgress: (data, revision) => request("save", { operation: "write", data, revision }),
     /** Send only to your OWN backend over HTTPS; validate with /me and gameId. */
+    getPlayerHandle: () => credential?.expiresAt > Date.now() && typeof credential.username === "string" ? credential.username : null,
     getAccessToken: () => credential?.mode === "identity" ? credential.accessToken : null,
     dispose: stopSession,
   };

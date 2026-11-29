@@ -90,8 +90,12 @@ export function LocalTable<S>({
   const view = run ? engine.view(run.state, run.options, selection) : null;
   const actor = view?.actor ?? 0,
     bot = run?.options.mode === "computer" && actor !== run.options.human;
-  const player = (actor: number) =>
-    run?.names[actor] || "Player " + (actor + 1);
+  const player = (seat: number) => {
+    const fallback = "Player " + (seat + 1);
+    const name = run?.names[seat] || fallback;
+    if (play.playerHandle && seat === run?.options.human && name === fallback) return "@" + play.playerHandle;
+    return name;
+  };
   const personalize = (text: string) =>
     text.replace(/Player ([1-4])/g, (_, n) => player(+n - 1));
   function commit(next: Run<S>) {
@@ -564,7 +568,7 @@ export function LocalTable<S>({
   const usedSeats = showSeats ? seats : 2;
   const panel = (heading: string, content: React.ReactNode) => (
     <div className={styles.pauseBox}>
-      <p className={styles.kicker}>{titleOf(id)}</p>
+      <p className={styles.kicker}>{play.playerLabel ?? titleOf(id)}</p>
       <h1>{heading}</h1>
       {content}
     </div>
@@ -591,11 +595,11 @@ export function LocalTable<S>({
   };
   const displayedState = animating && shotState ? shotState : run?.state;
   return (
-    <Frame id={id} actions={roundActions}>
+    <Frame id={id} actions={roundActions} embedded={play.embedded}>
       {screen === "setup" ? (
         <section className={styles.setup}>
           <div className={styles.setupInner}>
-            <p className={styles.kicker}>{editions[id].theme}</p>
+            <p className={styles.kicker}>{play.playerLabel ?? editions[id].theme}</p>
             <h1>Play {titleOf(id)}</h1>
             <div className={styles.fields}>
               {modes.length > 1 && (
@@ -705,7 +709,7 @@ export function LocalTable<S>({
               >
                 Start game →
               </button>
-              <Link className={styles.link} href={`/${id}/how-to-play`}>
+              <Link className={styles.link} href={`/${id}/how-to-play`} target={play.embedded ? "_blank" : undefined} rel={play.embedded ? "noopener noreferrer" : undefined}>
                 How to play
               </Link>
               {run && !view?.result && (
@@ -941,7 +945,7 @@ export function LocalTable<S>({
               </button>
               <button onClick={() => prompt("restart")}>Restart</button>
               <button onClick={setup}>Change setup</button>
-              <Link className={styles.link} href={`/${id}/how-to-play`}>
+              <Link className={styles.link} href={`/${id}/how-to-play`} target={play.embedded ? "_blank" : undefined} rel={play.embedded ? "noopener noreferrer" : undefined}>
                 Rules
               </Link>
             </div>

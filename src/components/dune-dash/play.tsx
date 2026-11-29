@@ -212,7 +212,7 @@ export default function DuneDashPlay() {
       {vihar.embedded && <PlayButton icon="back" label="Exit to Vihar" onClick={exit} />}
     </DuneNav>
     {view === "loading" ? <section className={styles.loading} role="status">Opening your field notes…</section> : view === "choose" ? <section className={styles.choose} aria-labelledby="choose-title">
-      <header className={styles.screenHeading}><p className={styles.eyebrow}>01 / CHOOSE YOUR PACE</p><h1 id="choose-title">The horizon is yours.</h1><p>A little leap. A low duck. See how far you wander.</p></header>
+      <header className={styles.screenHeading}><p className={styles.eyebrow}>01 / CHOOSE YOUR PACE</p><h1 id="choose-title">The horizon is yours.</h1><p>{vihar.playerLabel ?? "A little leap. A low duck. See how far you wander."}</p></header>
       <fieldset className={styles.modeGrid}><legend className={styles.srOnly}>Choose a running mode</legend>{(["endless", "practice"] as const).map((mode) => <label className={styles.modeCard} data-selected={settings.mode === mode} key={mode}>
         <input type="radio" name="mode" checked={settings.mode === mode} onChange={() => updateSettings({ ...settings, mode })} />
         <span className={styles.modeMark}><Fox pose={mode === "practice" ? "ducking" : "standing"} /></span><span className={styles.modeCopy}><strong>{presets[mode].name}</strong><span>{mode === "endless" ? "A quicker trail. The pace rises as you run." : "A gentler trail. One steady, slower pace."}</span><small>LOCAL BEST · {records[mode].score} POINTS</small></span><span className={styles.radioMark} aria-hidden="true">{settings.mode === mode ? "✓" : ""}</span>

@@ -28,17 +28,24 @@ export function Frame({
   id,
   children,
   actions,
+  embedded = false,
 }: {
   id: EditionId;
   children: ReactNode;
   actions?: ReactNode;
+  embedded?: boolean;
 }) {
   const { palette, theme } = editions[id];
+  const imprint = <>
+    <span className={styles.seal} aria-hidden="true">वि</span>
+    <span>{titleOf(id)}<small>{theme}</small></span>
+  </>;
   return (
     <main
       id="main-content"
       className={styles.shell}
       data-edition={id}
+      data-vihar-embedded={embedded || undefined}
       style={
         {
           "--sheet": palette[0],
@@ -49,24 +56,16 @@ export function Frame({
       }
     >
       <header className={styles.nav}>
-        <Link href={`/${id}`} className={styles.imprint}>
-          <span className={styles.seal} aria-hidden="true">
-            वि
-          </span>
-          <span>
-            {titleOf(id)}
-            <small>{theme}</small>
-          </span>
-        </Link>
+        {embedded ? <span className={styles.imprint}>{imprint}</span> : <Link href={`/${id}`} className={styles.imprint}>{imprint}</Link>}
         <nav>
           {actions}
-          <Link
+          {!embedded && <Link
             className={styles.home}
             href="/#collection"
             aria-label="Game collection"
           >
             Collection ↗
-          </Link>
+          </Link>}
         </nav>
       </header>
       {children}

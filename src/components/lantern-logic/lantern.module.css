@@ -206,6 +206,13 @@
   .pauseSheet .primary { margin-top:10px; } .pauseSheet .eyebrow { font-size:8px; }
 }
 @media (max-height:550px) and (min-width:601px) {
+  .workspace { grid-template-columns:minmax(0,1fr) minmax(132px,.55fr); grid-template-rows:auto minmax(0,1fr) auto; column-gap:12px; }
+  .boardArea, .pauseSheet { grid-area:1 / 1 / 4 / 2; }
+  .progress { grid-area:1 / 2; flex-wrap:wrap; align-content:start; gap:4px; padding-bottom:4px; }
+  .progress h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .tools { grid-area:2 / 2; align-self:center; display:grid; grid-template-columns:1fr 1fr; gap:3px; border:0; padding:0; }
+  .toolSpacer { display:none; }
+  .coordinates { grid-area:3 / 2; flex-wrap:wrap; white-space:normal; }
   .results { grid-template-columns:minmax(120px,.6fr) minmax(0,1.4fr); gap:20px; }
   .results .actions { gap:12px; } .resultCopy .primary { padding-inline:14px; font-size:13px; }
   .resultCopy h1 { font-size:28px; margin:7px 0; }

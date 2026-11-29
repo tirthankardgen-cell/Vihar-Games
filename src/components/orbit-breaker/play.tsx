@@ -252,6 +252,7 @@ export default function OrbitPlay() {
   return (
     <Frame
       id={id}
+      embedded={host.embedded}
       actions={
         <>
           {host.embedded && <button onClick={host.exit}>Exit</button>}
@@ -263,7 +264,7 @@ export default function OrbitPlay() {
       {screen === "setup" ? (
         <section className={styles.spread}>
           <div className={styles.copy}>
-            <p className={styles.kicker}>Celestial Instrument</p>
+            <p className={styles.kicker}>{host.playerLabel ?? "Celestial Instrument"}</p>
             <h1>Orbit Breaker</h1>
             <label>
               Chart{" "}
@@ -279,7 +280,7 @@ export default function OrbitPlay() {
               <button className={styles.primary} onClick={start}>
                 Start game →
               </button>
-              <Link className={styles.link} href="/orbit-breaker/how-to-play">
+              <Link className={styles.link} href="/orbit-breaker/how-to-play" target={host.embedded ? "_blank" : undefined} rel={host.embedded ? "noopener noreferrer" : undefined}>
                 How to play
               </Link>
             </div>
@@ -382,7 +383,7 @@ export default function OrbitPlay() {
         </section>
       ) : (
         <section className={styles.pauseBox}>
-          <p className={styles.kicker}>Orbit Breaker</p>
+          <p className={styles.kicker}>{host.playerLabel ?? "Orbit Breaker"}</p>
           <h1>
             {screen === "result"
               ? game.phase === "won"

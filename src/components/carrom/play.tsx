@@ -67,7 +67,7 @@ export default function CarromPlay({ initialRoom }: { initialRoom?: string }) {
     {screen !== "game" && <CarromNav embedded={play.embedded} controls={<ViharPlayControls play={play} inRound={inRound} />} />}
     {screen === "choose" && <section className={`${styles.content} ${styles.choose}`} aria-labelledby="mode-title">
       <div className={styles.screenHeading}>
-        <p className={styles.eyebrow}>01 <span aria-hidden="true">/</span> FIND YOUR KIND OF EVENING</p>
+        <p className={styles.eyebrow}>{play.playerLabel ?? <>01 <span aria-hidden="true">/</span> FIND YOUR KIND OF EVENING</>}</p>
         <h1 id="mode-title" tabIndex={-1}>There’s a seat for everyone.</h1>
         <p>A quiet moment. A friendly rival. A familiar face.</p>
       </div>
